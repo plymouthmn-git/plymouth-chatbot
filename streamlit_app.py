@@ -28,7 +28,7 @@ Rules:
 
 if "messages" not in st.session_state:
     st.session_state.messages = [
-        {"role": "assistant", "content": "Hi! I am BuilderBot 👋 Ask me about STEM Builders classes!"}
+        {"role": "assistant", "content": "Hi! I am STEM Builders of plymouth Bot 👋 How can I help you?"}
     ]
 
 for msg in st.session_state.messages:

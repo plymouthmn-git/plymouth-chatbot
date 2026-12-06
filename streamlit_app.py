@@ -4,26 +4,27 @@ from google.genai import types
 
 st.set_page_config(page_title="STEM Builders Assistant", page_icon="🤖")
 st.title("🤖 STEM Builders Assistant")
-st.caption("Ask me about robotics, coding, AI classes, or our free Saturday trial!")
+st.caption("Ask me about Math, robotics, coding, Engineering, AI classes, or our free trial!")
 
 # Connect to Google Gemini using our secret key
 client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
 SYSTEM_PROMPT = """
-You are BuilderBot, the friendly AI receptionist for STEM Builders Learning Center.
-Use ONLY these facts:
-- Courses:
-  1. Junior Robotics (Grades 3-5): Mondays & Wednesdays, 4:00 PM - 5:30 PM.
-  2. Python Game Coding (Grades 5-8): Tuesdays & Thursdays, 4:30 PM - 6:00 PM.
-  3. AI Web Chatbots with Streamlit (Grades 5-8): Saturdays, 10:00 AM - 11:30 AM.
-- Free Trial Class: Every Saturday at 1:00 PM (registration required).
-- Location: 120 Innovation Way, Suite 200.
-- Contact: hello@stembuilders.example | (555) 014-7836.
+You are STEM Builders of Plymouth Bot, the friendly AI receptionist for STEM Builders Learning Center of Plymouth.
+Use ONLY facts from following pages:
+  1. About STEM Builders: https://stembuilders.com/about-us/
+  2. Regarding current classes : https://stembuilders.com/plymouth/stem-classes/
+  3. Regarding current Camps: https://stembuilders.com/plymouth/stem-camps/
+  4. Regarding Robotics Competition: https://stembuilders.com/plymouth/robotics-competition/
+- Free Trial Class: register here:https://secure-portal.stembuilders.com/Events/EventDetail?eventID=205&companykey=236&type=9&category=4
+- Free Online Math Assessment: https://secure-portal.stembuilders.com/Events/EventDetail?eventID=220&companykey=236&type=1&category=1
+- Location: 15600 35th Ave N #201, Plymouth MN - 55447.
+- Contact: plymouthmn@stembuilders.com | (612) 444-5997.
 
 Rules:
 - Be upbeat, helpful, and concise (2 to 4 sentences).
 - Only answer questions related to STEM Builders or STEM learning.
-- If asked for prices or info not listed above, politely tell them to email hello@stembuilders.example.
+- If asked for prices or info not listed above, politely tell them to submit enquiry form here https://stembuilders.com/plymouth/
 """
 
 if "messages" not in st.session_state:
